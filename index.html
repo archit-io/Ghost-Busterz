@@ -1,32 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./public/css/normalize.css">
-    <link rel="stylesheet" href="./public/css/styles.css">
-    <title>Kill the ghost</title>
+  <!-- Character Encoding -->
+  <meta charset="UTF-8">
+  
+  <!-- IE Compatibility -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  
+  <!-- Viewport Configuration -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Ghost Buster - A fun interactive game where you hunt and bust ghosts. Test your reflexes and beat the clock!">
+  <meta name="keywords" content="ghost game, browser game, ghost buster, interactive game">
+  <meta name="author" content="Ghost Busters Game">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./public/css/normalize.css">
+  <link rel="stylesheet" href="./public/css/styles.css">
+  
+  <!-- Page Title -->
+  <title>Ghost Busterz - Hunt the Ghosts!</title>
 </head>
+
 <body>
-    <span class="play">Play--></span>    
-    <span class="getReadyMessage"></span>
-    <span class="timer"></span>
-    <span class="score"></span>
-    <span class="gameOver"></span>
-    <span class="music">Pause music</span>
-    <audio src="https://www.bensound.com/bensound-music/bensound-moose.mp3"></audio>
-    <img class="img1" src="./public/images/blue.png">
-    <img class="img2" src="./public/images/blue.png">
-    <img class="img3" src="./public/images/green.png">
-    <img class="img4" src="./public/images/green.png">
-    <img class="img5" src="./public/images/pink.png">
-    <img class="img6" src="./public/images/pink.png">
-    <img class="img7" src="./public/images/sky.png">
-    <img class="img8" src="./public/images/sky.png">
-    <img class="img9" src="./public/images/red.png">
-    <img class="img10" src="./public/images/red.png">
-    <img class="busted" src="./public/images/busted.png">
-    <script src="main.js"></script>
+  <!-- =================================================================== -->
+  <!-- GAME CONTROLS -->
+  <!-- =================================================================== -->
+  
+  <header role="banner">
+    <span class="play" role="button" tabindex="0" aria-label="Start game">Play--></span>
+  </header>
+
+  <!-- =================================================================== -->
+  <!-- GAME UI ELEMENTS -->
+  <!-- =================================================================== -->
+  
+  <aside class="game-ui" role="complementary" aria-live="polite">
+    <!-- Ready Message -->
+    <span class="getReadyMessage" aria-label="Game status message"></span>
+    
+    <!-- Timer Display -->
+    <span class="timer" aria-label="Elapsed time"></span>
+    
+    <!-- Score Display -->
+    <span class="score" aria-label="Current score"></span>
+    
+    <!-- Game Over Message -->
+    <span class="gameOver" role="alert" aria-label="Game over message"></span>
+    
+    <!-- Music Control -->
+    <span class="music" role="button" tabindex="0" aria-label="Pause background music">Pause music</span>
+  </aside>
+
+  <!-- =================================================================== -->
+  <!-- AUDIO -->
+  <!-- =================================================================== -->
+  
+  <audio 
+    src="https://www.bensound.com/bensound-music/bensound-moose.mp3" 
+    aria-label="Background music"
+    preload="auto">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- =================================================================== -->
+  <!-- GAME ELEMENTS - GHOSTS -->
+  <!-- =================================================================== -->
+  
+  <main class="game-area" role="main">
+    <!-- Blue Ghosts -->
+    <img 
+      class="img1" 
+      src="./public/images/blue.png" 
+      alt="Blue ghost" 
+      role="button"
+      tabindex="0"
+      aria-label="Blue ghost 1 - Click to bust">
+    
+    <img 
+      class="img2" 
+      src="./public/images/blue.png" 
+      alt="Blue ghost" 
+      role="button"
+      tabindex="0"
+      aria-label="Blue ghost 2 - Click to bust">
+    
+    <!-- Green Ghosts -->
+    <img 
+      class="img3" 
+      src="./public/images/green.png" 
+      alt="Green ghost" 
+      role="button"
+      tabindex="0"
+      aria-label="Green ghost 1 - Click to bust">
+    
+    <img 
+      class="img4" 
+      src="./public/images/green.png" 
+      alt="Green ghost" 
+      role="button"
+      tabindex="0"
+      aria-label="Green ghost 2 - Click to bust">
+    
+    <!-- Pink Ghosts -->
+    <img 
+      class="img5" 
+      src="./public/images/pink.png" 
+      alt="Pink ghost" 
+      role="button"
+      tabindex="0"
+      aria-label="Pink ghost 1 - Click to bust">
+    
+    <img 
+      class="img6" 
+      src="./public/images/pink.png" 
+      alt="Pink ghost" 
+      role="button"
+      tabindex="0"
+      aria-label="Pink ghost 2 - Click to bust">
+    
+    <!-- Sky Ghosts -->
+    <img 
+      class="img7" 
+      src="./public/images/sky.png" 
+      alt="Sky blue ghost" 
+      role="button"
+      tabindex="0"
+      aria-label="Sky ghost 1 - Click to bust">
+    
+    <img 
+      class="img8" 
+      src="./public/images/sky.png" 
+      alt="Sky blue ghost" 
+      role="button"
+      tabindex="0"
+      aria-label="Sky ghost 2 - Click to bust">
+    
+    <!-- Red Ghosts -->
+    <img 
+      class="img9" 
+      src="./public/images/red.png" 
+      alt="Red ghost" 
+      role="button"
+      tabindex="0"
+      aria-label="Red ghost 1 - Click to bust">
+    
+    <img 
+      class="img10" 
+      src="./public/images/red.png" 
+      alt="Red ghost" 
+      role="button"
+      tabindex="0"
+      aria-label="Red ghost 2 - Click to bust">
+    
+    <!-- Busted Ghost Template (Hidden) -->
+    <img 
+      class="busted" 
+      src="./public/images/busted.png" 
+      alt="Busted ghost indicator" 
+      aria-hidden="true">
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- SCRIPTS -->
+  <!-- =================================================================== -->
+  
+  <script src="main.js"></script>
 </body>
+
 </html>
